@@ -18,6 +18,196 @@
         },
         "rules": [
           {
+            "description": "[WUOAM][RustDesk]: send modifiers like a PC keyboard (Ctrl | Win | Alt) to the remote host",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": {
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  },
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "left_control",
+                  "modifiers": {
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_option"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  },
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "left_option",
+                  "modifiers": {
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_command"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  },
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": {
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_control"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  },
+                  {
+                    "type": "device_unless",
+                    "identifiers": [
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "left_control",
+                  "modifiers": {
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_command"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  },
+                  {
+                    "type": "device_unless",
+                    "identifiers": [
+                      {
+                        "is_built_in_keyboard": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "[WUOAM]: \"Right_Command as AltGr\" (RustDesk: right_option, so Linux/Windows hosts receive a real AltGr)",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "right_command",
+                  "modifiers": {
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_option"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "right_command",
+                  "modifiers": {
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_option"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "description": "[WUOAM]: \"Left_Alt + Tab\" (inverted L_C&C)",
             "manipulators": [
               {
@@ -34,7 +224,14 @@
                     "modifiers": ["left_command"]
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -55,7 +252,14 @@
                     "modifiers": ["left_control"]
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -76,7 +280,14 @@
                     "modifiers": ["left_command"]
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -96,7 +307,14 @@
                     "modifiers": ["option"]
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -106,7 +324,9 @@
               {
                 "conditions": [
                   {
-                    "type": "frontmost_application_unless"
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
                   }
                 ],
                 "from": {
@@ -142,7 +362,14 @@
                     "modifiers": ["left_option"]
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -163,7 +390,14 @@
                     "modifiers": ["left_option"]
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -183,7 +417,14 @@
                     "shell_command": "open /System/Applications/Utilities/Activity\\ Monitor.app"
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -202,7 +443,14 @@
                     "shell_command": "open -a Terminal"
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -222,7 +470,14 @@
                     "key_code": "mission_control"
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           },
@@ -232,7 +487,9 @@
               {
                 "conditions": [
                   {
-                    "type": "frontmost_application_unless"
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
                   }
                 ],
                 "from": {
@@ -263,7 +520,14 @@
                     "modifiers": ["left_command"]
                   }
                 ],
-                "type": "basic"
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^com\\.carriez\\.(rustdesk|RustDesk)$"],
+                    "file_paths": ["/RustDesk\\.app/"]
+                  }
+                ]
               }
             ]
           }
@@ -506,16 +770,6 @@
           "to": [
             {
               "key_code": "grave_accent_and_tilde"
-            }
-          ]
-        },
-        {
-          "from": {
-            "key_code": "right_command"
-          },
-          "to": [
-            {
-              "key_code": "left_option"
             }
           ]
         }
