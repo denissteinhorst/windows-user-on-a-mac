@@ -82,6 +82,6 @@ Done! 🎉
 
 ## Contact
 
-Denis Steinhorst - contact@steinhor.st · Ideas and pull requests are welcome!
+Denis Steinhorst - hello@steinhorst.dev · Ideas and pull requests are welcome!
 
 Keyboard layout created with [Ukelele](https://software.sil.org/ukelele/).
